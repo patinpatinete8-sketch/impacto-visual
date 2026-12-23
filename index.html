@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Impacto Visual: edición de vídeo corto y contenido creativo para redes sociales.">
+  <title>Impacto Visual | Vídeo que conecta</title>
+  <style>
+    :root{
+      --ink:#19152d; --paper:#fffaf4; --pink:#ff4f91; --orange:#ff8a3d;
+      --yellow:#ffd84d; --blue:#5b62f6; --mint:#57d9bd; --muted:#716d7e;
+      --white:#fff; --shadow:0 18px 50px rgba(35,24,70,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,250,244,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(25,21,45,.08)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:-.7px;font-size:1.15rem}
+    .brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--orange));display:grid;place-items:center;color:white;box-shadow:0 7px 18px #ff4f9140}
+    .links{display:flex;align-items:center;gap:26px;font-size:.92rem;font-weight:700}
+    .links a:hover{color:var(--pink)}
+    .nav-cta,.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:850;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+    .nav-cta,.btn-primary{background:var(--ink);color:white}
+    .btn:hover,.nav-cta:hover{transform:translateY(-3px);box-shadow:0 12px 25px #19152d25}
+    .menu-btn{display:none;border:0;background:var(--ink);color:white;border-radius:12px;padding:10px 13px;font-size:1.1rem}
+    .hero{position:relative;overflow:hidden;padding:78px 0 84px;background:linear-gradient(120deg,#fff1e9 0%,#fff8df 55%,#e9f8ff 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:white;border:1px solid #f1dce5;border-radius:999px;padding:8px 13px;font-size:.78rem;font-weight:850;color:#9e3767}
+    .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+    h1{font-size:clamp(3rem,6.6vw,5.8rem);line-height:.96;letter-spacing:-.075em;margin:22px 0}
+    h1 span{color:var(--pink);position:relative}
+    .hero p{font-size:1.12rem;line-height:1.7;color:var(--muted);max-width:560px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn-secondary{background:white;color:var(--ink);border:1px solid #e8e1e9}
+    .hero-note{font-size:.82rem!important;margin-top:18px}
+    .visual{position:relative;min-height:450px;display:grid;place-items:center}
+    .blob{position:absolute;width:380px;height:380px;border-radius:46% 54% 62% 38%/46% 42% 58% 54%;background:linear-gradient(135deg,var(--yellow),var(--orange));transform:rotate(-12deg)}
+    .phone{position:relative;width:245px;height:405px;border:9px solid #201b36;border-radius:36px;background:#201b36;box-shadow:0 28px 55px #22173838;transform:rotate(7deg);overflow:hidden}
+    .phone-screen{height:100%;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(160deg,#ff4f91,#ff8a3d 58%,#ffd84d)}
+    .phone-screen:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#fff7d9;top:70px;left:30px}
+    .phone-screen:after{content:"PLAY";position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:#fff;color:#19152d;border-radius:50px;padding:15px 20px;font-weight:950;letter-spacing:2px;box-shadow:0 8px 25px #321b3030}
+    .phone-caption{position:absolute;bottom:22px;left:18px;right:18px;color:white;font-weight:950;font-size:1.7rem;line-height:1;letter-spacing:-1px;text-shadow:0 2px 8px #0004}
+    .float-tag{position:absolute;background:white;border-radius:18px;padding:13px 16px;box-shadow:var(--shadow);font-weight:900}
+    .tag-one{top:52px;right:0;transform:rotate(8deg)}.tag-two{bottom:42px;left:0;transform:rotate(-8deg)}
+    .spark{position:absolute;color:var(--blue);font-size:2.6rem}.spark-one{top:28px;left:35px}.spark-two{right:25px;bottom:35px;color:var(--pink)}
+    section{padding:86px 0}
+    .section-head{max-width:680px;margin-bottom:38px}
+    .kicker{color:var(--pink);font-weight:950;text-transform:uppercase;letter-spacing:1.8px;font-size:.76rem}
+    h2{font-size:clamp(2.2rem,4vw,3.7rem);line-height:1.02;letter-spacing:-.06em;margin:12px 0}
+    .section-head p{color:var(--muted);line-height:1.7}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{background:white;border:1px solid #eee7e7;border-radius:24px;padding:26px;box-shadow:0 8px 25px #24163808}
+    .service-icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:20px}
+    .service:nth-child(1) .service-icon{background:#ffe0eb}.service:nth-child(2) .service-icon{background:#fff0c4}.service:nth-child(3) .service-icon{background:#dff8f2}
+    .service h3{margin:0 0 9px;font-size:1.15rem}.service p{color:var(--muted);line-height:1.6;margin:0;font-size:.94rem}
+    .portfolio{background:#211b39;color:white}
+    .portfolio .section-head p{color:#c8c2d5}
+    .portfolio .kicker{color:#ff9ac0}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+    .filter{background:#393250;color:white;border:1px solid #514967;border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:750}
+    .filter.active{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{border-radius:22px;overflow:hidden;background:#302945;transition:.25s}
+    .project:hover{transform:translateY(-6px)}
+    .thumb{height:235px;position:relative;display:grid;place-items:center;overflow:hidden}
+    .thumb:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff35;right:-30px;top:-50px}
+    .thumb:after{content:"▶";position:absolute;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--ink);font-size:1.1rem;padding-left:4px;box-shadow:0 8px 24px #0003}
+    .thumb strong{z-index:1;text-align:center;color:white;font-size:2rem;line-height:.95;letter-spacing:-2px;text-transform:uppercase;text-shadow:0 3px 15px #0003}
+    .t1{background:linear-gradient(135deg,#f64f8b,#ffad55)}.t2{background:linear-gradient(135deg,#5b62f6,#58c7ed)}.t3{background:linear-gradient(135deg,#f8c943,#ff704b)}.t4{background:linear-gradient(135deg,#37b99c,#b3e65d)}.t5{background:linear-gradient(135deg,#a65af2,#f16aa6)}.t6{background:linear-gradient(135deg,#303044,#7275a8)}
+    .project-info{padding:18px 19px 20px}.project-info h3{margin:0 0 5px}.project-info p{margin:0;color:#c8c2d5;font-size:.88rem}
+    .project[hidden]{display:none}
+    .promo{background:linear-gradient(110deg,#ff4f91,#ff8a3d);color:white}
+    .promo-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px}
+    .promo .kicker{color:#ffe7a4}.promo h2{max-width:650px}.promo p{line-height:1.7;max-width:620px;color:#fff4f7}
+    .offer{background:white;color:var(--ink);border-radius:26px;padding:28px;transform:rotate(2deg);box-shadow:0 20px 50px #7d234d30}
+    .offer small{font-weight:900;color:var(--pink);letter-spacing:1px}.offer strong{display:block;font-size:3.3rem;letter-spacing:-4px;margin:6px 0}.offer p{color:var(--muted);margin:0}
+    .tech{display:flex;align-items:center;justify-content:space-between;gap:30px;background:#e9eaff;border-radius:28px;padding:35px}
+    .tech h2{font-size:2rem}.tech p{color:var(--muted);line-height:1.6;max-width:650px}
+    .tech-pill{background:white;border-radius:999px;padding:12px 17px;font-weight:850;white-space:nowrap;color:var(--blue)}
+    .contact{background:#fff3e9}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px}
+    .contact-copy p{color:var(--muted);line-height:1.7}
+    .contact-details{display:grid;gap:12px;margin-top:25px;font-weight:750}
+    form{background:white;border-radius:25px;padding:28px;box-shadow:var(--shadow)}
+    label{display:block;font-size:.85rem;font-weight:850;margin:0 0 7px}
+    input,textarea{width:100%;padding:13px 14px;border:1px solid #e8e1e9;border-radius:12px;margin-bottom:16px;background:#fffdfb;outline:none}
+    input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff4f9118}
+    textarea{min-height:115px;resize:vertical}
+    form .btn{width:100%}
+    footer{background:#19152d;color:#d9d4e4;padding:28px 0}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:.88rem}
+    .footer-row strong{color:white}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#19152d;color:white;padding:13px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.hero-grid,.promo-grid,.contact-grid{grid-template-columns:1fr}.visual{min-height:420px}.services,.projects{grid-template-columns:repeat(2,1fr)}.tech{align-items:flex-start;flex-direction:column}}
+    @media(max-width:620px){
+      .wrap{width:min(100% - 30px,1160px)}.nav{height:68px}.menu-btn{display:block}.links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:18px 22px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #eee}.links.open{display:flex}.nav-cta{display:none}
+      .hero{padding:55px 0 45px}.hero-grid{gap:10px}.visual{min-height:370px}.blob{width:290px;height:290px}.phone{width:205px;height:340px}.tag-one{right:0;top:25px}.tag-two{left:0;bottom:25px}
+      section{padding:65px 0}.services,.projects{grid-template-columns:1fr}.thumb{height:220px}.promo-grid{gap:20px}.offer{max-width:300px}.tech{padding:25px}.contact-grid{gap:25px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio"><span class="brand-mark">▶</span> IMPACTO VISUAL</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#portfolio">Vídeos</a><a href="#promos">Promociones</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="nav-cta" href="#contacto">Hablemos ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i> CREATIVIDAD EN MOVIMIENTO</span>
+        <h1>Tu marca merece <span>ser vista.</span></h1>
+        <p>Convertimos tus ideas en vídeos cortos que llaman la atención. Creamos contenido dinámico para Instagram, TikTok, YouTube Shorts y mucho más.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#portfolio">Ver proyectos ▶</a><a class="btn btn-secondary" href="#servicios">Descubrir servicios</a></div>
+        <p class="hero-note">✦ Ideas frescas · Edición creativa · Historias que conectan</p>
+      </div>
+      <div class="visual" aria-label="Ilustración decorativa de un vídeo en un teléfono">
+        <div class="blob"></div><span class="spark spark-one">✳</span><span class="spark spark-two">✦</span>
+        <div class="phone"><div class="phone-screen"><div class="phone-caption">DALE<br>AL PLAY.</div></div></div>
+        <div class="float-tag tag-one">🎬 Vídeos con impacto</div><div class="float-tag tag-two">✨ Tu idea, en movimiento</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">Lo que hacemos</span><h2>Contenido que se mueve<br>al ritmo de tu marca.</h2><p>Diseñamos piezas audiovisuales pensadas para captar miradas, comunicar mensajes y dar personalidad a cada negocio.</p></div>
+      <div class="services">
+        <article class="service"><div class="service-icon">📱</div><h3>Reels y TikToks</h3><p>Vídeos verticales, ágiles y creativos para conectar con tu comunidad en redes sociales.</p></article>
+        <article class="service"><div class="service-icon">✂️</div><h3>Edición de vídeo</h3><p>Montaje, cortes, transiciones, música, subtítulos y ritmo visual para contar mejor tu historia.</p></article>
+        <article class="service"><div class="service-icon">📣</div><h3>Anuncios para redes</h3><p>Vídeos promocionales de productos, ofertas y campañas para presentar tu marca.</p></article>
+        <article class="service"><div class="service-icon">💬</div><h3>Subtítulos y motion</h3><p>Textos animados, rótulos y gráficos que ayudan a que tu mensaje destaque.</p></article>
+        <article class="service"><div class="service-icon">🎨</div><h3>Identidad audiovisual</h3><p>Estilo, colores y recursos visuales coherentes para que tus vídeos se reconozcan.</p></article>
+        <article class="service"><div class="service-icon">🚀</div><h3>Pack de contenido</h3><p>Varias piezas adaptadas a diferentes formatos para mantener activas tus redes.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">Ideas en pantalla</span><h2>Un vistazo a lo que<br>podemos crear.</h2><p>Conceptos de vídeos publicitarios para distintos sectores. Las miniaturas son ejemplos gráficos de presentación; puedes sustituirlas por tus propios vídeos.</p></div>
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="producto">Producto</button><button class="filter" data-filter="moda">Moda</button><button class="filter" data-filter="comida">Comida</button><button class="filter" data-filter="negocio">Negocios</button>
+      </div>
+      <div class="projects">
+        <article class="project" data-category="producto"><div class="thumb t1"><strong>Nuevo<br> sabor.</strong></div><div class="project-info"><h3>Lanzamiento de producto</h3><p>Vídeo vertical · Producto</p></div></article>
+        <article class="project" data-category="moda"><div class="thumb t2"><strong>Tu estilo.<br>Tu momento.</strong></div><div class="project-info"><h3>Campaña de moda</h3><p>Reel · Moda y accesorios</p></div></article>
+        <article class="project" data-category="comida"><div class="thumb t3"><strong>¡Qué<br>antojo!</strong></div><div class="project-info"><h3>Promoción gastronómica</h3><p>Vídeo corto · Restauración</p></div></article>
+        <article class="project" data-category="negocio"><div class="thumb t4"><strong>Conecta<br>contigo.</strong></div><div class="project-info"><h3>Marca y comunidad</h3><p>Historia de marca · Negocio local</p></div></article>
+        <article class="project" data-category="producto"><div class="thumb t5"><strong>Hazlo<br>brillar.</strong></div><div class="project-info"><h3>Spot de accesorios</h3><p>Anuncio · Producto</p></div></article>
+        <article class="project" data-category="negocio"><div class="thumb t6"><strong>Tu idea.<br>En grande.</strong></div><div class="project-info"><h3>Presentación de servicio</h3><p>Vídeo promocional · Negocios</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo" id="promos">
+    <div class="wrap promo-grid">
+      <div><span class="kicker">Promoción de lanzamiento</span><h2>Empieza a contar tu historia en vídeo.</h2><p>Presenta tu marca con un pack inicial de contenido para redes sociales. Una propuesta de ejemplo para dar visibilidad a tu negocio.</p><a class="btn btn-primary" href="#contacto">Quiero información ↗</a></div>
+      <div class="offer"><small>PACK REDES · EJEMPLO</small><strong>3 vídeos</strong><p>Una idea, tres piezas verticales para dar vida a tus publicaciones.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="tech"><div><span class="kicker">Un extra para tu marca</span><h2>También te ayudamos con tecnología.</h2><p>Como complemento a la producción audiovisual, ofrecemos apoyo básico en presencia digital: páginas web, configuración de herramientas y asesoramiento tecnológico.</p></div><span class="tech-pill">💻 Servicios digitales</span></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap contact-grid">
+      <div class="contact-copy"><span class="kicker">Hablemos de tu idea</span><h2>¿Creamos algo que se recuerde?</h2><p>Cuéntanos qué necesitas y prepararemos una propuesta audiovisual adaptada a tu proyecto.</p><div class="contact-details"><span>✉ aleluyamolina@gmail.com</span><span>☎ +34 600 000 000</span><span>◎ Instagram · Facebook</span></div></div>
+      <form id="contactForm">
+        <label for="name">Tu nombre</label><input id="name" name="name" placeholder="¿Cómo te llamas?" required>
+        <label for="email">Tu correo</label><input id="email" name="email" type="email" placeholder="nombre@ejemplo.com" required>
+        <label for="message">¿Qué vídeo tienes en mente?</label><textarea id="message" name="message" placeholder="Cuéntanos tu idea..." required></textarea>
+        <button class="btn btn-primary" type="submit">Preparar mensaje ↗</button>
+        <small style="display:block;color:#716d7e;margin-top:12px">Formulario de demostración: abrirá tu aplicación de correo para enviar la consulta.</small>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-row"><strong>▶ IMPACTO VISUAL</strong><span>© <span id="year"></span> · Proyecto académico de edición de vídeo publicitario</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+<div class="toast" id="toast" role="status">Selecciona un proyecto para ver más.</div>
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open?'true':'false');menuBtn.textContent=open?'✕':'☰';});
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+  document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+    document.querySelectorAll('.project').forEach(card=>{card.hidden=btn.dataset.filter!=='todos'&&card.dataset.category!==btn.dataset.filter;});
+  }));
+  document.querySelectorAll('.project').forEach(card=>card.addEventListener('click',()=>{
+    const toast=document.getElementById('toast');toast.textContent='Ejemplo conceptual: sustituye esta tarjeta por tu vídeo final.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600);
+  }));
+  document.getElementById('year').textContent=new Date().getFullYear();
+  document.getElementById('contactForm').addEventListener('submit',e=>{
+    e.preventDefault();const d=new FormData(e.target);
+    const subject=encodeURIComponent('Consulta desde la web de Impacto Visual');
+    const body=encodeURIComponent(`Nombre: ${d.get('name')}\nCorreo: ${d.get('email')}\n\nIdea:\n${d.get('message')}`);
+    window.location.href=`mailto:aleluyamolina@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+</body>
+</html>
